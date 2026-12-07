@@ -37,7 +37,7 @@ Edit **`src/config.js`**:
 export const config = {
   WHATSAPP_NUMBER: "916377701041", // country code + number, no +
   REVIEW_LINK: "https://maps.app.goo.gl/b8fQTZWGh3ZVhUh89",
-  SITE_URL: "https://artwithteju.com",
+  SITE_URL: "https://artwithteju.vercel.app",
   INSTAGRAM_URL: "https://www.instagram.com/resinart.art.with.teju/",
   INSTAGRAM_HANDLE: "@resinart.art.with.teju",
   YOUTUBE_URL: "https://www.youtube.com/@tejasvitak-18",
@@ -106,4 +106,5 @@ src/
 - The WhatsApp button opens `https://wa.me/<number>?text=...` in a new tab with the product name, selected size/variant, and the product page link.
 - Frame products are grouped (Lightning / Non-Lightning) with a size dropdown; the selected size is included in the WhatsApp message.
 - "18 X 24" was listed twice in the source list and is treated as a single size entry.
-- Domain configured: `https://artwithteju.com`.
+- Domain configured: `https://artwithteju.vercel.app`.
+
