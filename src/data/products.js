@@ -71,6 +71,16 @@ export const products = [
     customizable: false,
   },
   {
+    id: "j-bangle-name",
+    slug: "name-resin-bangles",
+    name: "Name Resin Bangles",
+    category: "jewelry",
+    description: "Personalized resin bangles with custom names, handcrafted as a special gift or keepsake.",
+    image: "/images/name-resin-bangles.png",
+    images: ["/images/name-resin-bangles.png"],
+    customizable: true,
+  },
+  {
     id: "j-bangle-blood-red",
     slug: "blood-red-resin-bangle",
     name: "Blood Red Resin Bangle",
