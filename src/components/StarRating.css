@@ -1,0 +1,65 @@
+﻿.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 8px;
+  color: #c9cee3;
+  transition: color var(--transition), transform var(--transition), background var(--transition);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.star-btn:hover,
+.star-btn:focus-visible {
+  color: #e7b86f;
+  transform: scale(1.12);
+  background: rgba(255, 245, 225, 0.6);
+}
+.star-btn.filled {
+  color: #efbe62;
+}
+/* hover preview: fill stars up to hovered one */
+.star-rating.interactive:hover .star-btn {
+  color: #d5d9ea;
+}
+.star-rating.interactive .star-btn:hover,
+.star-rating.interactive .star-btn:hover ~ .star-btn {
+  /* handled by sibling selector below */
+}
+.star-rating.interactive:hover .star-btn:hover,
+.star-rating.interactive:hover .star-btn:has(~ .star-btn:hover) {
+  color: #efbe62;
+}
+/* but don't let the general hover rule override: reset non-hovered to muted */
+.star-rating.interactive:hover .star-btn:hover ~ .star-btn {
+  color: #d5d9ea;
+  transform: none;
+}
+/* keep filled state when not hovering */
+.star-rating.interactive:not(:hover) .star-btn.filled {
+  color: #efbe62;
+}
+
+.star-rating.readonly .star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  color: #d4d8ea;
+}
+.star-rating.readonly .star.filled {
+  color: #efbe62;
+}
+
+.star-sm .star-btn,
+.star-sm .star { width: 20px; height: 20px; }
+.star-md .star-btn,
+.star-md .star { width: 32px; height: 32px; }
+.star-lg .star-btn,
+.star-lg .star { width: 38px; height: 38px; }

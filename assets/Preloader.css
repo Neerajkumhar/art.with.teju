@@ -1,0 +1,101 @@
+/* Art With Teju preloader. Colors: #6CD0E4 #82BEE8 #98B4EC #ADB3F0 #CBC3F4 */
+.awt-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e6f7fb 0%, #e8f0fc 45%, #f1edfc 100%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.awt-preloader::before,
+.awt-preloader::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+.awt-preloader::before { width: 340px; height: 340px; background: #6cd0e4; top: 8%; left: 6%; }
+.awt-preloader::after  { width: 380px; height: 380px; background: #cbc3f4; bottom: 4%; right: 6%; }
+.awt-leave { opacity: 0; visibility: hidden; }
+
+.awt-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(86vw, 340px);
+  padding: 34px 28px 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px rgba(120, 140, 220, 0.2);
+}
+
+/* logo: soft glow behind, icon pops in then floats, shine sweeps across once */
+.awt-logo { position: relative; width: 160px; height: 160px; }
+.awt-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 208, 228, 0.55), rgba(203, 195, 244, 0.35) 55%, transparent 72%);
+  animation: awt-pulse 2.4s ease-in-out infinite;
+}
+.awt-icon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(90, 110, 200, 0.35));
+  animation: awt-pop 1s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, awt-float 3s ease-in-out 1s infinite;
+}
+.awt-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  -webkit-mask-image: var(--logo);
+  mask-image: var(--logo);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: awt-sweep 1.3s ease 1s forwards;
+}
+
+.awt-name { width: 100%; height: auto; opacity: 0; animation: awt-rise 0.8s ease 1.4s forwards; }
+.awt-tag  { margin: 0; font: 500 13px/1 system-ui, sans-serif; letter-spacing: 0.04em; color: #5b6aa8; opacity: 0; animation: awt-rise 0.8s ease 1.8s forwards; }
+
+.awt-bar { width: 60%; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.6); overflow: hidden; margin-top: 4px; }
+.awt-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6cd0e4, #adb3f0, #cbc3f4);
+  animation: awt-load 1.4s ease-in-out infinite;
+}
+
+@keyframes awt-pop {
+  from { transform: scale(0.55) rotate(-12deg); opacity: 0; filter: blur(8px); }
+  to   { transform: scale(1) rotate(0); opacity: 1; filter: drop-shadow(0 10px 18px rgba(90, 110, 200, 0.35)); }
+}
+@keyframes awt-float { 50% { transform: translateY(-6px); } }
+@keyframes awt-pulse { 50% { transform: scale(1.08); opacity: 0.75; } }
+@keyframes awt-sweep { to { background-position: -60% 0; } }
+@keyframes awt-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes awt-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .awt-glow, .awt-icon, .awt-shine, .awt-name, .awt-tag, .awt-bar span { animation: none; }
+  .awt-name, .awt-tag { opacity: 1; }
+  .awt-shine { display: none; }
+}

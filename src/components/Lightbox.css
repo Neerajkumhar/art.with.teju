@@ -1,0 +1,92 @@
+﻿.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(43, 47, 74, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: lbFade 0.25s ease;
+}
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+.lightbox-chrome {
+  position: relative;
+  max-width: min(100%, 980px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-figure {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+}
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  background: #fff;
+  margin-inline: auto;
+}
+.lightbox-caption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+}
+.lightbox-close {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.8);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+  z-index: 2;
+}
+.lightbox-close:hover { transform: scale(1.05); background: #fff; }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.8);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+  z-index: 2;
+}
+.lightbox-nav:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
+.lightbox-nav.prev { left: -8px; }
+.lightbox-nav.next { right: -8px; }
+
+@media (max-width: 700px) {
+  .lightbox { padding: 16px; }
+  .lightbox-nav.prev { left: 4px; }
+  .lightbox-nav.next { right: 4px; }
+  .lightbox-nav, .lightbox-close {
+    background: rgba(255,255,255,0.95);
+  }
+  .lightbox-close { top: -52px; right: 0; }
+  .lightbox-img { max-height: calc(100vh - 160px); }
+}
